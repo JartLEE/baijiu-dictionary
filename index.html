@@ -110,6 +110,83 @@
             color: var(--primary-color);
         }
 
+        /* 백주 가이드 이미지 영역 */
+        .guide-image-section {
+            padding: 0 16px 16px 16px;
+        }
+
+        .guide-image-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            cursor: zoom-in;
+            background-color: #f8f9fa;
+        }
+
+        .guide-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .guide-zoom-hint {
+            font-size: 0.72rem;
+            color: var(--text-sub);
+            text-align: right;
+            margin-top: 6px;
+        }
+
+        /* 이미지 확대 모달 */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.88);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow: auto;
+        }
+
+        .image-modal.open {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 100%;
+            max-height: 92vh;
+            width: auto;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            cursor: zoom-out;
+        }
+
+        .modal-close {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .modal-close:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+
         .category-wrapper {
             display: flex;
             flex-direction: column;
@@ -323,6 +400,13 @@
         </div>
     </section>
 
+    <section class="guide-image-section">
+        <div class="guide-image-wrapper" onclick="openImageModal('images/baijiu-guide.png')">
+            <img src="images/baijiu-guide.png" alt="백주 가이드 이미지">
+        </div>
+        <div class="guide-zoom-hint">🔍 이미지를 클릭하면 크게 볼 수 있습니다.</div>
+    </section>
+
     <div class="category-wrapper">
         <nav class="category-tabs">
             <button class="tab-btn active" onclick="setCategory('전체')">전체</button>
@@ -345,6 +429,12 @@
             <p class="en">※ Depending on the time of viewing, there may be some inaccuracies in the information provided on the listed Baijiu.</p>
         </div>
     </footer>
+</div>
+
+<!-- 이미지 확대 모달 -->
+<div id="imageModal" class="image-modal" onclick="closeImageModal()">
+    <button class="modal-close" aria-label="닫기" onclick="closeImageModal(); event.stopPropagation();">&times;</button>
+    <img id="modalImage" src="" alt="확대된 백주 가이드 이미지">
 </div>
 
 <script>
@@ -763,6 +853,30 @@
         document.getElementById('searchInput').value = '';
         setCategory('전체');
     }
+
+    function openImageModal(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        if (modal && modalImg) {
+            modalImg.src = src;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    function closeImageModal() {
+        const modal = document.getElementById('imageModal');
+        if (modal) {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+        }
+    });
 
     document.addEventListener("DOMContentLoaded", function() {
         updateCounts();
